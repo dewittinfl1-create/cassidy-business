@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dewitt.cassidybusiness"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="31"
+        android:targetSdkVersion="35" />
+
+    <!-- Deliberate, documented difference from Cassidy Lock: this is the
+         customer-facing storefront app (SCOPE.md section 5). INTERNET is
+         for the embedded live website/storefront and the website chat.
+         The native Shop/Services/Order/About sections work offline;
+         ordering by form hands off to the customer's own email app, so
+         no order data ever transits a third-party form backend. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Normal (install-time) permission, used only to show an honest
+         "you're offline" state instead of a dead WebView (SCOPE.md 6.3). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
